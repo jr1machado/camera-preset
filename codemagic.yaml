@@ -1,12 +1,50 @@
-# Codemagic: compila, assina e envia ao TestFlight sem Mac local.
-# Pré-requisitos (uma vez, pelo navegador):
-# 1. Apple Developer Program ativo (US$ 99/ano).
-# 2. App criado no App Store Connect com o bundle id abaixo.
-# 3. Chave da App Store Connect API cadastrada no Codemagic
-#    (Team settings > Integrations) com o nome "Codemagic".
-# 4. Grupo interno de TestFlight chamado "Internos" (ou ajuste abaixo).
+# Codemagic sem Mac local — dois workflows:
+#
+# A) ios-unsigned (grátis, sem conta Apple paga): arquiva sem assinatura
+#    e entrega CameraPresets-unsigned.ipa como artefato, para o
+#    SideStore/AltStore assinar com o Apple ID gratuito (expira em 7 dias).
+#    É a rota alternativa quando a fila de runners macOS do GitHub Actions
+#    não adquire o job. Conta pessoal do Codemagic: 250 min/mês de
+#    Mac mini M2 grátis (desde 16/12/2026; antes eram 500).
+#    Uso: conectar o repositório jr1machado/camera-preset no Codemagic
+#    (conta pessoal, login com GitHub) e iniciar o build escolhendo
+#    "CameraPresets .ipa sem assinatura" na branch main.
+#
+# B) ios-testflight (US$ 99/ano): compila, assina e envia ao TestFlight.
+#    Pré-requisitos (uma vez, pelo navegador):
+#    1. Apple Developer Program ativo.
+#    2. App criado no App Store Connect com o bundle id abaixo.
+#    3. Chave da App Store Connect API cadastrada no Codemagic
+#       (Team settings > Integrations) com o nome "Codemagic".
+#    4. Grupo interno de TestFlight chamado "Internos" (ou ajuste abaixo).
 
 workflows:
+  ios-unsigned:
+    name: CameraPresets .ipa sem assinatura
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Arquivar sem assinatura e empacotar .ipa
+        script: |
+          set -e
+          xcodebuild -version
+          xcodebuild archive \
+            -project CameraPresets.xcodeproj \
+            -scheme CameraPresets \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/CameraPresets.xcarchive \
+            CODE_SIGNING_ALLOWED=NO
+          mkdir -p build/Payload
+          cp -R build/CameraPresets.xcarchive/Products/Applications/CameraPresets.app build/Payload/
+          cd build && zip -qr CameraPresets-unsigned.ipa Payload
+          ls -lh CameraPresets-unsigned.ipa
+    artifacts:
+      - build/CameraPresets-unsigned.ipa
+      - /tmp/xcodebuild_logs/*.log
+
   ios-testflight:
     name: CameraPresets para TestFlight
     instance_type: mac_mini_m2
