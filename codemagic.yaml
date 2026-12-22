@@ -1,0 +1,43 @@
+# Codemagic: compila, assina e envia ao TestFlight sem Mac local.
+# Pré-requisitos (uma vez, pelo navegador):
+# 1. Apple Developer Program ativo (US$ 99/ano).
+# 2. App criado no App Store Connect com o bundle id abaixo.
+# 3. Chave da App Store Connect API cadastrada no Codemagic
+#    (Team settings > Integrations) com o nome "Codemagic".
+# 4. Grupo interno de TestFlight chamado "Internos" (ou ajuste abaixo).
+
+workflows:
+  ios-testflight:
+    name: CameraPresets para TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.ricardomachado.camerapresets
+      vars:
+        XCODE_PROJECT: "CameraPresets.xcodeproj"
+        XCODE_SCHEME: "CameraPresets"
+      xcode: latest
+    scripts:
+      - name: Número do build
+        script: |
+          echo "Build $PROJECT_BUILD_NUMBER"
+      - name: Compilar e gerar IPA assinado
+        script: |
+          xcode-project use-profiles
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME" \
+            --config Release
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        beta_groups:
+          - Internos
