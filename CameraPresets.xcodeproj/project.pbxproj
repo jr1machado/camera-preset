@@ -1,0 +1,267 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		121212121212121200000022 /* CameraPresetsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A000000016 /* CameraPresetsApp.swift */; };
+		232323232323232300000023 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B0B0B0B0B0B0B000000017 /* ContentView.swift */; };
+		343434343434343400000024 /* CameraController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C0C0C0C0C0C0C000000018 /* CameraController.swift */; };
+		454545454545454500000025 /* CameraPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D0D0D0D0D0D0D000000019 /* CameraPreset.swift */; };
+		565656565656565600000026 /* PresetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0E0E0E0E0E0E0E000000020 /* PresetStore.swift */; };
+		676767676767676700000027 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F0F0F0F0F0F0F0F000000021 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		FFFFFFFFFFFFFFFF00000006 /* CameraPresets.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CameraPresets.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0A0A0A0A0A0A0A000000016 /* CameraPresetsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPresetsApp.swift; sourceTree = "<group>"; };
+		B0B0B0B0B0B0B0B000000017 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C0C0C0C0C0C0C0C000000018 /* CameraController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraController.swift; sourceTree = "<group>"; };
+		D0D0D0D0D0D0D0D000000019 /* CameraPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreset.swift; sourceTree = "<group>"; };
+		E0E0E0E0E0E0E0E000000020 /* PresetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetStore.swift; sourceTree = "<group>"; };
+		F0F0F0F0F0F0F0F000000021 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		222222222222222200000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CCCCCCCCCCCCCCCC00000003 = {
+			isa = PBXGroup;
+			children = (
+				DDDDDDDDDDDDDDDD00000004 /* CameraPresets */,
+				EEEEEEEEEEEEEEEE00000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DDDDDDDDDDDDDDDD00000004 /* CameraPresets */ = {
+			isa = PBXGroup;
+			children = (
+				A0A0A0A0A0A0A0A000000016 /* CameraPresetsApp.swift */,
+				B0B0B0B0B0B0B0B000000017 /* ContentView.swift */,
+				C0C0C0C0C0C0C0C000000018 /* CameraController.swift */,
+				D0D0D0D0D0D0D0D000000019 /* CameraPreset.swift */,
+				E0E0E0E0E0E0E0E000000020 /* PresetStore.swift */,
+				F0F0F0F0F0F0F0F000000021 /* Assets.xcassets */,
+			);
+			path = CameraPresets;
+			sourceTree = "<group>";
+		};
+		EEEEEEEEEEEEEEEE00000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FFFFFFFFFFFFFFFF00000006 /* CameraPresets.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BBBBBBBBBBBBBBBB00000002 /* CameraPresets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 555555555555555500000011 /* Build configuration list for PBXNativeTarget "CameraPresets" */;
+			buildPhases = (
+				111111111111111100000007 /* Sources */,
+				222222222222222200000008 /* Frameworks */,
+				333333333333333300000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CameraPresets;
+			productName = CameraPresets;
+			productReference = FFFFFFFFFFFFFFFF00000006 /* CameraPresets.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AAAAAAAAAAAAAAAA00000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					BBBBBBBBBBBBBBBB00000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 444444444444444400000010 /* Build configuration list for PBXProject "CameraPresets" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CCCCCCCCCCCCCCCC00000003;
+			productRefGroup = EEEEEEEEEEEEEEEE00000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BBBBBBBBBBBBBBBB00000002 /* CameraPresets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		333333333333333300000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				676767676767676700000027 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		111111111111111100000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				121212121212121200000022 /* CameraPresetsApp.swift in Sources */,
+				232323232323232300000023 /* ContentView.swift in Sources */,
+				343434343434343400000024 /* CameraController.swift in Sources */,
+				454545454545454500000025 /* CameraPreset.swift in Sources */,
+				565656565656565600000026 /* PresetStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		666666666666666600000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		777777777777777700000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		888888888888888800000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Fotografar com seus presets de câmera.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Salvar no Fotos as fotos feitas com seus presets.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ricardomachado.camerapresets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		999999999999999900000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Fotografar com seus presets de câmera.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Salvar no Fotos as fotos feitas com seus presets.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ricardomachado.camerapresets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		444444444444444400000010 /* Build configuration list for PBXProject "CameraPresets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				666666666666666600000012 /* Debug */,
+				777777777777777700000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		555555555555555500000011 /* Build configuration list for PBXNativeTarget "CameraPresets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				888888888888888800000014 /* Debug */,
+				999999999999999900000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AAAAAAAAAAAAAAAA00000001 /* Project object */;
+}
