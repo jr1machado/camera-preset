@@ -71,3 +71,10 @@ lentes e limites (telefoto, exposição máxima) ao seu aparelho.
 
 Me mande o resultado (e qualquer erro do Xcode, com print) que eu
 corrijo e sigo para a fase dos rastros de luz.
+
+## Build sem Mac (GitHub Actions)
+
+Cada push na `main` compila o app e gera o artefato
+`CameraPresets-unsigned-ipa` (arquivo .ipa sem assinatura) na execução
+do workflow, para baixar e instalar pelo SideStore com Apple ID
+gratuito (validade de 7 dias, renovável no aparelho).
