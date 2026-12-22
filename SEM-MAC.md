@@ -33,7 +33,7 @@ Bom para validar já, sem gastar. O preço é a renovação semanal.
    - **Codemagic** (mais simples): conecte o repositório, cadastre a
      chave com o nome `Codemagic`, crie o grupo interno `Internos` no
      TestFlight e aperte Start build. O `codemagic.yaml` já está aqui.
-     Plano pessoal: 500 minutos de Mac/mês grátis — sobra para dezenas
+     Plano pessoal: 250 minutos de Mac mini M2/mês grátis (desde 16/12/2026) — sobra para dezenas
      de builds deste app.
    - **GitHub Actions** (você já usa GitHub): cadastre os secrets
      `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` e rode
