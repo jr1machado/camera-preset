@@ -1,0 +1,127 @@
+name: iOS (sem Mac)
+
+# Três trabalhos:
+# 1) compilar — roda a cada push, sem conta Apple: valida o Swift.
+# 2) ipa-sem-assinatura — manual: gera .ipa para SideStore/AltStore
+#    assinarem com seu Apple ID gratuito (expira em 7 dias).
+# 3) testflight — manual: exige Apple Developer Program e os secrets
+#    APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (conteúdo .p8).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Qual trabalho rodar"
+        type: choice
+        options: [compilar, ipa-sem-assinatura, testflight]
+        default: compilar
+
+jobs:
+  compilar:
+    if: github.event_name == 'push' || inputs.job == 'compilar'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versão do Xcode
+        run: xcodebuild -version
+      - name: Compilar (sem assinatura)
+        run: |
+          xcodebuild build \
+            -project CameraPresets.xcodeproj \
+            -scheme CameraPresets \
+            -configuration Debug \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO
+
+  ipa-sem-assinatura:
+    if: github.event_name == 'push' || inputs.job == 'ipa-sem-assinatura'
+    runs-on: macos-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arquivar sem assinatura e empacotar .ipa
+        run: |
+          xcodebuild archive \
+            -project CameraPresets.xcodeproj \
+            -scheme CameraPresets \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/CameraPresets.xcarchive \
+            CODE_SIGNING_ALLOWED=NO
+          mkdir -p build/Payload
+          cp -R build/CameraPresets.xcarchive/Products/Applications/CameraPresets.app build/Payload/
+          cd build && zip -qr CameraPresets-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CameraPresets-unsigned-ipa
+          path: build/CameraPresets-unsigned.ipa
+      - name: Reportar resultado numa issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Build #${{ github.run_number }}: ${{ job.status }}" \
+            --body "Execução: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} — commit ${{ github.sha }}. Se o status for success, o artefato CameraPresets-unsigned-ipa está anexado a essa execução para baixar e instalar via SideStore."
+
+  testflight:
+    if: inputs.job == 'testflight'
+    runs-on: macos-latest
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar chave da App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p ~/private_keys
+          printf '%s' "$ASC_KEY_P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+      - name: Arquivar com assinatura gerenciada na nuvem
+        run: |
+          xcodebuild archive \
+            -project CameraPresets.xcodeproj \
+            -scheme CameraPresets \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/CameraPresets.xcarchive \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey_${ASC_KEY_ID}.p8 \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Exportar .ipa
+        run: |
+          cat > build/ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath build/CameraPresets.xcarchive \
+            -exportPath build/export \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey_${ASC_KEY_ID}.p8 \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Enviar ao TestFlight
+        run: |
+          xcrun altool --upload-app \
+            -f build/export/CameraPresets.ipa -t ios \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
